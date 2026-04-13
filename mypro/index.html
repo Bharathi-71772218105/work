@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #295ba6;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        form {
+            width: 400px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="radio"] {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        br {
+            line-height: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Candidate Registration Form</h1>
+    <form method="post" action="login.php">
+        Name:<input name="user" type="text" required><br><br>
+        register_no:<input name="reg_no" type="number" required><br><br>
+        stream:<input name="stream" type="text" required><br><br>
+        email_id:<input name="email" type="text" required><br><br>
+        Address:<input name="address" type="text" required><br><br>
+        Gender:<input name="gender" type="radio" value="male" >Male
+               <input name="gender" type="radio" value="female" >Female<br><br>
+        phone_number:<input name="phone_no" type="number" required><br><br>
+        Age:<input name="age" type="number" required><br><br>
+        course:
+        <select name="course">
+            <option value="">select course</option>
+            <option value="java">Java</option>
+            <option value="php">PHP</option>
+            <option value="python">Python</option>
+            <option value="c">C</option>
+
+        </select>
+        duration:<input name="duration" type="number" required><br><br>
+        college:<input name="college" type="text" required><br><br>
+        course_mode:
+        <select name="course_mode">
+            <option value="">Select Mode</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Online">Online</option>
+        </select><br><br>
+        <button type="submit" name="register">Register</button>
+    
+    </form>
+    
+</body>
+</html>
