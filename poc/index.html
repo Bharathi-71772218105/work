@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Management System POC</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-book"></i> Assignment Mgmt System
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#" class="nav-link" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="#" class="nav-link" data-section="assignments"><i class="fas fa-tasks"></i> Assignments</a>
+                <a href="#" class="nav-link" data-section="calendar"><i class="fas fa-calendar"></i> Calendar</a>
+                <a href="#" class="nav-link" data-section="users" style="display:none;" id="user-mgmt-link"><i class="fas fa-users-cog"></i> Users</a>
+            </div>
+            <div class="user-info" id="user-info" style="display:none;">
+                <span id="current-role"></span> | <a href="#" id="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb" id="breadcrumb" style="display:none;"></div>
+
+    <!-- Notifications Toast -->
+    <div id="toast-container"></div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Login Section -->
+        <section id="login-section" class="section active">
+            <div class="container">
+                <div class="auth-card">
+                    <h1>Welcome</h1>
+                    <form id="login-form">
+                        <input type="email" id="email" placeholder="Email" required>
+                        <input type="password" id="password" placeholder="Password" required>
+                        <label>
+                            <input type="radio" name="role" value="student" checked> Student
+                        </label>
+                        <label>
+                            <input type="radio" name="role" value="faculty"> Faculty
+                        </label>
+                        <label>
+                            <input type="radio" name="role" value="admin"> Admin
+                        </label>
+                        <button type="submit">Login</button>
+                    </form>
+                    <p>Demo: student1@email.com/pass | faculty1@email.com/pass | admin@email.com/pass</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <h2 id="dash-title">Dashboard</h2>
+                <div class="stats-grid" id="stats-grid">
+                    <!-- Dynamic stats cards -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Assignments Section -->
+        <section id="assignments" class="section">
+            <div class="container">
+                <h2>Assignments</h2>
+                <div class="filters">
+                    <input type="text" id="search-input" placeholder="Search assignments...">
+                    <select id="status-filter">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="submitted">Submitted</option>
+                        <option value="graded">Graded</option>
+                        <option value="late">Late</option>
+                    </select>
+                    <select id="role-filter">
+                        <option value="">My Assignments</option>
+                    </select>
+                </div>
+                <table id="assignments-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Calendar Section -->
+        <section id="calendar" class="section">
+            <div class="container">
+                <h2>Calendar</h2>
+                <div id="calendar-grid"></div>
+            </div>
+        </section>
+
+        <!-- Users Section (Admin) -->
+        <section id="users" class="section">
+            <div class="container">
+                <h2>User Management</h2>
+                <table id="users-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Assignment Detail Modal -->
+    <div id="assignment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="assignment-detail"></div>
+            <div id="submit-section" style="display:none;">
+                <h3>Submit Assignment</h3>
+                <div class="drag-drop" id="drag-drop">
+                    Drop file here or <input type="file" id="file-upload">
+                    <div class="progress-bar" id="progress-bar" style="display:none;">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <textarea id="submission-note" placeholder="Notes..."></textarea>
+                <button id="submit-assignment">Submit</button>
+            </div>
+            <div id="grading-section" style="display:none;">
+                <h3>Grade Assignment</h3>
+                <select id="grade-select">
+                    <option value="">Select Grade</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="F">F</option>
+                </select>
+                <textarea id="feedback" placeholder="Feedback..."></textarea>
+                <button id="grade-assignment">Grade</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="confirm-title"></h3>
+            <p id="confirm-text"></p>
+            <button id="confirm-yes">Yes</button>
+            <button id="confirm-no">No</button>
+        </div>
+    </div>
+</body>
+</html>
